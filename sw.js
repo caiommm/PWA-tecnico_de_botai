@@ -6,7 +6,7 @@ const CACHE = "tb-jogo-v1";                     // arquivos do jogo
 const CACHE_FONTES = "tb-fontes-v1";            // fontes do Google (guardadas na primeira visita para funcionar offline)
 const LIMITE = 4000;                            // ms de espera pela rede antes de usar a cópia guardada (só quando já existe cópia)
 const ARQUIVOS = ["./", "index.html", "style.css", "dados.js", "app.js", "manifest.webmanifest",
-    "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon.png", "icons/favicon-32.png"];
+    "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "favicon-32.png"];
 
 self.addEventListener("install", e => {
     e.waitUntil(caches.open(CACHE).then(c => Promise.all(ARQUIVOS.map(u => fetch(new Request(u, { cache: "reload" })).then(r => { if (!r.ok) throw new Error(u + " " + r.status); return c.put(u, r) })))).then(() => self.skipWaiting()))
