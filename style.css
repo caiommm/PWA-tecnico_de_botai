@@ -1,0 +1,552 @@
+:root {
+    --bg: #E8DCC0;
+    --card: #F3EAD2;
+    --ink: #2B2118;
+    --moss: #4A5D3A;
+    --purp: #5B3A6B;
+    --gold: #C9A227;
+    --bad: #9B2D20;
+    --line: #2B211833;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px)
+}
+
+@media(prefers-color-scheme:dark) {
+    :root:not([data-theme="light"]) {
+        --bg: #1C1812;
+        --card: #2B241A;
+        --ink: #EADFC4;
+        --moss: #7C9A60;
+        --purp: #A47DB5;
+        --bad: #D5604F;
+        --line: #EADFC433
+    }
+}
+
+:root[data-theme="dark"] {
+    --bg: #1C1812;
+    --card: #2B241A;
+    --ink: #EADFC4;
+    --moss: #7C9A60;
+    --purp: #A47DB5;
+    --bad: #D5604F;
+    --line: #EADFC433
+}
+
+html {
+    scroll-padding-top: env(safe-area-inset-top, 0px)
+}
+
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 15px/1.5 "Special Elite", "Courier New", monospace
+}
+
+#app {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 14px
+}
+
+h1,
+h2 {
+    font-family: Rye, "Special Elite", serif;
+    font-weight: 400;
+    margin: .2em 0;
+    color: var(--purp)
+}
+
+h1 {
+    font-size: 30px;
+    text-align: center
+}
+
+h2 {
+    font-size: 19px
+}
+
+.card {
+    background: var(--card);
+    border: 2px solid var(--ink);
+    border-radius: 6px;
+    padding: 12px;
+    margin: 10px 0;
+    box-shadow: 3px 3px 0 var(--moss)
+}
+
+button,
+input,
+select {
+    font: inherit;
+    color: var(--ink)
+}
+
+button {
+    background: var(--moss);
+    color: #F3EAD2;
+    border: 2px solid var(--ink);
+    border-radius: 6px;
+    padding: 10px 14px;
+    cursor: pointer;
+    min-height: 44px
+}
+
+button.g {
+    background: var(--gold);
+    color: #2B2118
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid var(--purp);
+    outline-offset: 2px
+}
+
+input,
+select {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid var(--ink);
+    border-radius: 6px;
+    background: var(--card);
+    margin: 6px 0
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px
+}
+
+.tm {
+    text-align: left;
+    background: var(--card);
+    color: var(--ink);
+    padding: 8px;
+    line-height: 1.25
+}
+
+.tm small {
+    display: block;
+    opacity: .8
+}
+
+.tm.on {
+    background: var(--purp);
+    color: #F3EAD2
+}
+
+.bar {
+    margin: 6px 0
+}
+
+.bar div {
+    height: 12px;
+    border: 2px solid var(--ink);
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--bg)
+}
+
+.bar i {
+    display: block;
+    height: 100%;
+    transition: width .5s
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px
+}
+
+td,
+th {
+    padding: 4px 3px;
+    text-align: center;
+    border-bottom: 1px solid var(--line)
+}
+
+td:nth-child(2),
+th:nth-child(2) {
+    text-align: left
+}
+
+tr.me {
+    background: var(--gold);
+    color: #2B2118
+}
+
+tr.q td:first-child {
+    border-left: 4px solid var(--moss)
+}
+
+.row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between
+}
+
+.score {
+    font: 26px Rye, serif;
+    text-align: center;
+    color: var(--purp)
+}
+
+.pitch {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 5/6;
+    background: repeating-linear-gradient(0deg, #4A5D3A 0 9%, #556B42 9% 18%);
+    border: 3px solid #E8DCC0;
+    border-radius: 6px;
+    overflow: hidden
+}
+
+.pitch:before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    border-top: 2px solid #E8DCC0aa
+}
+
+.pitch:after {
+    content: "";
+    position: absolute;
+    left: 35%;
+    top: 40%;
+    width: 30%;
+    height: 20%;
+    border: 2px solid #E8DCC0aa;
+    border-radius: 50%
+}
+
+.pl {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    width: 54px;
+    transition: transform .3s, left .9s, top .9s
+}
+
+.pl b {
+    display: block;
+    width: 24px;
+    height: 24px;
+    line-height: 20px;
+    margin: auto;
+    border-radius: 50%;
+    border: 2px solid #E8DCC0;
+    color: #fff;
+    font-size: 11px;
+    box-shadow: 0 2px 0 #0006
+}
+
+.pl i {
+    display: block;
+    font-style: normal;
+    font-size: 10px;
+    color: #F3EAD2;
+    text-shadow: 0 1px 2px #000;
+    white-space: nowrap
+}
+
+.pl.hot {
+    transform: translate(-50%, -50%) scale(1.35);
+    z-index: 3
+}
+
+.pl.hot b {
+    border-color: var(--gold)
+}
+
+.radio {
+    background: #2B2118;
+    color: #E8DCC0;
+    border-radius: 6px;
+    padding: 10px;
+    height: 150px;
+    overflow: auto;
+    border: 2px solid var(--gold)
+}
+
+.radio p {
+    margin: 0 0 6px;
+    animation: ri .45s
+}
+
+@keyframes ri {
+    from {
+        opacity: 0;
+        transform: translateX(-8px)
+    }
+}
+
+.radio .gol {
+    color: var(--gold)
+}
+
+.tg {
+    display: flex;
+    gap: 6px
+}
+
+.tg button {
+    flex: 1;
+    background: var(--card);
+    color: var(--ink);
+    padding: 8px 4px
+}
+
+.tg button.on {
+    background: var(--purp);
+    color: #F3EAD2
+}
+
+.pr {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 8px;
+    width: 100%;
+    text-align: left;
+    background: var(--card);
+    color: var(--ink);
+    padding: 6px 8px;
+    min-height: 38px;
+    position: relative;
+    margin: 2px 0;
+    font-size: 13px;
+    overflow: hidden
+}
+
+.pr i {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 4px;
+    background: var(--moss)
+}
+
+.pr.low i {
+    background: var(--bad)
+}
+
+.pr.on {
+    background: var(--gold);
+    color: #2B2118
+}
+
+.gool {
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(#C9A227dd, #5B3A6Bdd);
+    animation: gf 2.2s forwards;
+    pointer-events: none;
+    overflow: hidden
+}
+
+.gool b {
+    font: 44px Rye, serif;
+    color: #F3EAD2;
+    text-shadow: 3px 3px 0 #2B2118;
+    transform: rotate(-4deg);
+    animation: gp .7s cubic-bezier(.2, 1.6, .4, 1)
+}
+
+.gool span {
+    color: #F3EAD2;
+    background: #2B2118;
+    padding: 2px 10px;
+    margin-top: 8px;
+    text-align: center
+}
+
+.gool u {
+    position: absolute;
+    top: -14px;
+    width: 8px;
+    height: 12px;
+    animation: gc 1.8s ease-in forwards
+}
+
+@keyframes gp {
+    from {
+        transform: scale(0) rotate(-14deg)
+    }
+
+    to {
+        transform: scale(1) rotate(-4deg)
+    }
+}
+
+@keyframes gf {
+
+    0%,
+    75% {
+        opacity: 1
+    }
+
+    100% {
+        opacity: 0
+    }
+}
+
+@keyframes gc {
+    to {
+        transform: translateY(460px) rotate(540deg)
+    }
+}
+
+.pl b {
+    position: relative;
+    animation: bob 1.4s ease-in-out infinite
+}
+
+@keyframes bob {
+    50% {
+        top: -3px
+    }
+}
+
+.pitch.sh {
+    animation: sk .4s
+}
+
+@keyframes sk {
+    25% {
+        transform: translateX(-5px)
+    }
+
+    75% {
+        transform: translateX(5px)
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    * {
+        transition: none !important
+    }
+
+    .gool,
+    .gool *,
+    .pitch.sh,
+    .pl b,
+    .radio p {
+        animation: none !important
+    }
+}
+
+/* =====================================================================
+   ADICIONADO: estilos que antes ficavam dentro do JavaScript
+   ===================================================================== */
+
+/* utilitários (substituem os style="..." do JS; ficam no fim para vencerem as regras acima) */
+.w { width: 100% }
+.mt6 { margin-top: 6px }
+.mt8 { margin-top: 8px }
+.mt10 { margin-top: 10px }
+.mb6 { margin-bottom: 6px }
+.mb8 { margin-bottom: 8px }
+.m0 { margin: 0 }
+.my4 { margin: 4px 0 }
+.my6 { margin: 6px 0 }
+.my8 { margin: 8px 0 }
+.lb { margin: 8px 0 4px }      /* texto acima de botões ("Tática:", "Competição:") */
+.lb6 { margin: 6px 0 4px }
+.sec { margin: 10px 0 6px }    /* título de seção dentro do mercado */
+.fs12 { font-size: 12px }
+.fs13 { font-size: 13px }
+.db { display: block }
+.tc { text-align: center }
+.tr { text-align: right }
+.f1 { flex: 1 }
+.fw { flex-wrap: wrap }
+.ais { align-items: flex-start }
+.cp { color: var(--purp) }
+.cb { color: var(--bad) }
+/* linha de texto da barra de pressão: precisa de ".bar" na frente para vencer a regra ".bar div" (que fixa height:12px) */
+.bar .bare { border: 0; height: auto; background: none; overflow: visible; border-radius: 0 }
+
+/* caixas de backup do save */
+.ta { width: 100%; background: var(--card); color: var(--ink); border: 2px solid var(--ink); border-radius: 6px; resize: vertical }
+
+/* linha "tr.z": zona de rebaixamento do Brasileirão */
+tr.z td { color: var(--bad) }
+
+/* campo da PARTIDA (desenhado no canvas): proporção fixa e tamanho que se adapta à tela */
+.pitch.live { width: min(100%, 52vh); aspect-ratio: 7/10; height: auto; margin: 0 auto }
+.pitch.live:before, .pitch.live:after { display: none }   /* o canvas já desenha as linhas */
+.pitch canvas { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit }
+
+/* campo da PRANCHETA (escalação) */
+.pitch.fm { aspect-ratio: 5/4; margin: 8px 0 }
+
+/* ===== RESPONSIVIDADE ===== */
+/* tablet e computador: coluna mais larga, mais clubes por linha, rádio maior */
+@media (min-width: 720px) {
+    #app { max-width: 720px }
+    .grid { grid-template-columns: repeat(3, 1fr) }
+    .radio { height: 200px }
+    h1 { font-size: 36px }
+}
+@media (min-width: 1100px) {
+    #app { max-width: 860px }
+    .grid { grid-template-columns: repeat(4, 1fr) }
+}
+/* celulares pequenos */
+@media (max-width: 380px) {
+    #app { padding: 10px }
+    h1 { font-size: 24px }
+    .score { font-size: 21px }
+    table { font-size: 12px }
+    td, th { padding: 4px 2px }
+    .pr { font-size: 12px; gap: 4px }
+    .tg button { font-size: 12px; padding: 8px 2px }
+    .tm { padding: 6px }
+    .gool b { font-size: 32px }
+    .radio { height: 130px }
+}
+/* celular deitado: o campo usa mais a altura da tela */
+@media (max-height: 560px) and (orientation: landscape) {
+    .pitch.live { width: min(100%, 70vh) }
+}
+
+/* ===== Sala de troféus ===== */
+.tgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px }
+.tro { background: var(--gold); color: #2B2118; border: 2px solid var(--ink); border-radius: 6px; padding: 8px; text-align: center; line-height: 1.25; font-size: 13px }
+.tro b { display: block; font-size: 28px }
+@media (min-width: 720px) { .tgrid { grid-template-columns: repeat(3, 1fr) } }
+
+/* ===== jornal em pixel art (escândalos) ===== */
+.px { display: block; width: 100%; image-rendering: pixelated; border: 2px solid var(--ink); background: #E8DCC0 }
+
+/* ===== repercussão no jornal e seções recolhíveis da tela inicial ===== */
+.rx { border-left: 3px solid var(--gold); padding-left: 8px }
+details.card > summary { cursor: pointer }
+details.card[open] > summary { margin-bottom: 6px }
+
+/* ===== tela de erro e guia do técnico ===== */
+.crash { position: fixed; inset: 0; z-index: 999; overflow: auto; padding: 14px; background: rgba(0, 0, 0, .86) }
+.crash .card { max-width: 480px; margin: 20px auto }
+.crash pre { white-space: pre-wrap; word-break: break-word; font-size: 11px }
+.tut { border-color: var(--gold) }
+
+/* ===== manchete em destaque e arquivo do jornal ===== */
+.hl { background: #F2C500; color: #2B2118; font-weight: bold; padding: 6px 8px; border-radius: 6px; margin: 6px 0 }
+.jn { padding: 8px 10px }
