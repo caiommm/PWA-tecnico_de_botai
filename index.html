@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Técnico de Botão</title>
+    <meta name="description" content="Jogo de técnico de futebol da era de ouro do Brasil (1950–1999): Carioca, Brasileirão, Libertadores e Copa do Mundo.">
+    <!-- PWA: instalar na tela inicial e jogar offline (veja manifest.webmanifest e sw.js) -->
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#E8DCC0" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#1C1812" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Técnico de Botão">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Rye&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="app"></div>
+    <noscript>Este jogo precisa de JavaScript ligado no navegador.</noscript>
+    <!-- dados.js (clubes, jogadores, textos...) precisa vir ANTES do app.js (a lógica) -->
+    <script src="dados.js"></script>
+    <script src="app.js"></script>
+    <script>
+        if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+            window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () { }) })
+        }
+    </script>
+</body>
+
+</html>
