@@ -14,16 +14,16 @@
      - nova seleção da Copa .... SEL       |  novo desafio: CH   |  nova conquista: ACH
      - frases da rádio ......... NP, PRE, BD, WCT
    ÍNDICE: 1 Nomes e textos | 2 Clubes e estádios | 3 Jogadores | 4 Competições | 5 Formações e regras |
-           6 Acontecimentos | 7 Economia | 8 Narração da rádio | 9 Coletiva de imprensa | 10 Copa do Mundo | 11 Preleção do auxiliar | 12 Guia e dicas | 13 Táticas | 14 Técnicos | 15 Convocação da Copa | 16 Premiações e Intercontinental
+           6 Acontecimentos | 7 Economia | 8 Narração da rádio | 9 Coletiva de imprensa | 10 Copa do Mundo | 11 Preleção do auxiliar | 12 Guia e dicas | 13 Táticas | 14 Técnicos | 15 Convocação da Copa | 16 Premiações e Intercontinental | 17 Versão | 18 Atributos | 19 Caixa de entrada | 20 Treinamento | 21 Transferências | 22 Gestão do elenco
    ========================================================================== */
 
 
 /* ===== 1. NOMES, TEXTOS E CENÁRIO ============================================ */
 // Nomes e apelidos usados para gerar jogadores fictícios. Basta acrescentar novos itens nas listas.
-const FN = ["Silvo", "Osmar", "Nilton", "Zeca", "Dino", "Mauro", "Waldir", "Jair", "Alcides", "Nelson", "Orlando", "Amaro", "Dedé", "Ivo", "Heleno", "Odair", "Tião", "Zito", "Beto", "Lauro", "Ary", "Cido", "Bento", "Nair", "Binho", "Gessica", "Pamella", "Marques", "Pericles", "Jessica", "Luis", "Lewis", "Jake Harenrral", "Tico", "João", "Jorge", "Cintia", "Tiquinho", "Gabi sem gol", "Liana", "Cabeludo", "Cailla", "Jhonny", "Ryan", "Leozinho"];
-const NK = ["Bigode", "Cabeção", "Pavão", "Gato", "Mineiro", "Baiano", "Careca", "Tatu", "Russo", "Sapo", "Neném", "Pardal", "Touro", "Fumaça", "Canhoto", "Mosca", "Tigre", "Peixe", "Pelado", "Gaúcho", "Carioca", "Sargento", "Doutor", "Cabecinha", "Amilton", "Hamilton", "Bebel", "Urso", "Junior", "Paulista", "Estrela", "Dorme sujo", "Vendedor", "Soares", "Shampoo", "Mago", "Gol", "Style"];
+const FN = ["Silvo", "Osmar", "Nilton", "Zeca", "Dino", "Mauro", "Waldir", "Jair", "Alcides", "Nelson", "Orlando", "Amaro", "Dedé", "Ivo", "Heleno", "Odair", "Tião", "Zito", "Beto", "Lauro", "Ary", "Cido", "Bento", "Nair", "Binho", "Gessica", "Pamella", "Marques", "Pericles", "Jessica", "Luis", "Lewis", "Jake Harenrral", "Tico", "João", "Jorge", "Cintia", "Tiquinho", "Gabi sem gol", "Liana", "Cabeludo", "Cailla", "Jhonny", "Ryan", "Leozinho", "Filipe", "Juninho", "PH"];
+const NK = ["Bigode", "Cabeção", "Pavão", "Gato", "Mineiro", "Baiano", "Careca", "Tatu", "Russo", "Sapo", "Neném", "Pardal", "Touro", "Fumaça", "Canhoto", "Mosca", "Tigre", "Peixe", "Pelado", "Gaúcho", "Carioca", "Sargento", "Doutor", "Cabecinha", "Amilton", "Hamilton", "Bebel", "Urso", "Junior", "Paulista", "Estrela", "Dorme sujo", "Vendedor", "Soares", "Shampoo", "Mago", "Gol", "Style", "Caça rato"];
 // Árbitros sorteados para a narração
-const RF = ["Wilton Perwira Sampaio", "Gilberto Apito", "Jaime Cartão", "Olavo Silvestre", "Daronco", "Gerente Wallison", "Caio SRN", "Alexandre de..", "Sr. Furingo", "Joaquim"];
+const RF = ["Wilton Pereira Sampaio", "Sr.Furingo", "Alexandre de..", "Joaquom Cartão", "Daronco", "Gerente Wallison", "Caio SRN"];
 const WX = ["sol forte", "garoa fina", "céu nublado", "chuva forte e gramado pesado", "calor de rachar"];
 // Clima possível nas partidas (o índice 3 = chuva forte, 4 = calor; têm efeitos no jogo)
 const RN = [0, 1, 0, 2, 0];                                                 // chuva de cada clima: garoa fina = 1, chuva forte = 2 (usado no som e na animação)
@@ -31,10 +31,10 @@ const RN = [0, 1, 0, 2, 0];                                                 // c
 
 /* ===== 2. CLUBES E ESTÁDIOS ================================================== */
 // CAMPEONATO CARIOCA: [nome, cor, grupo ("A" ou "B"), força]. Sempre 10 clubes (5 por grupo).
-const CLUBS = [["Flamengo", "#A32A1F", "A", 90], ["Botafogo", "#2B2118", "A", 90], ["Bangu", "#8C6B2F", "A", 74], ["Madureira", "#3F7F9A", "A", 70], ["Olaria", "#6B7F3A", "A", 81], ["Fluminense", "#7A2E3A", "B", 90], ["Vasco", "#3B4A6B", "B", 80], ["America", "#B04A4A", "B", 65], ["Bonsucesso", "#4A6B6B", "B", 60], ["São Cristóvão", "#9A6B3A", "B", 60]];
+const CLUBS = [["Flamengo", "#A32A1F", "A", 92], ["Botafogo", "#2B2118", "A", 90], ["Bangu", "#8C6B2F", "A", 74], ["Madureira", "#3F7F9A", "A", 70], ["Olaria", "#6B7F3A", "A", 81], ["Fluminense", "#7A2E3A", "B", 90], ["Vasco", "#3B4A6B", "B", 80], ["America", "#B04A4A", "B", 65], ["Bonsucesso", "#4A6B6B", "B", 60], ["São Cristóvão", "#9A6B3A", "B", 60]];
 // BRASILEIRÃO / TAÇA BRASIL: 20 clubes, mesmo formato. Todos no grupo "A" (pontos corridos, tabela única).
 // Para trocar/adicionar clubes, mantenha SEMPRE 20 (o calendário é montado para 20).
-const NAC = [["Flamengo", "#A32A1F", "A", 94], ["Fluminense", "#7A2E3A", "A", 90], ["Botafogo", "#2B2118", "A", 92], ["Vasco", "#3B4A6B", "A", 86], ["Santos", "#8A8A7A", "A", 96], ["Palmeiras", "#2F6B3A", "A", 88], ["Corinthians", "#555", "A", 87], ["São Paulo", "#7D4E2D", "A", 85], ["Cruzeiro", "#2D5BA8", "A", 91], ["Atlético-MG", "#222", "A", 86], ["Internacional", "#C4462B", "A", 89], ["Grêmio", "#4A7FB0", "A", 84], ["Bahia", "#3F6FB0", "A", 76], ["Coritiba", "#2F7F5A", "A", 74], ["Guarani", "#4F8A3A", "A", 75], ["Portuguesa", "#A04040", "A", 72], ["Ponte Preta", "#444", "A", 70], ["Sport", "#B03030", "A", 71], ["América-MG", "#3A7A3A", "A", 68], ["Goiás", "#2E8B57", "A", 66]];
+const NAC = [["Flamengo", "#A32A1F", "A", 92], ["Fluminense", "#7A2E3A", "A", 90], ["Botafogo", "#2B2118", "A", 92], ["Vasco", "#3B4A6B", "A", 86], ["Santos", "#8A8A7A", "A", 96], ["Palmeiras", "#2F6B3A", "A", 88], ["Corinthians", "#555", "A", 87], ["São Paulo", "#7D4E2D", "A", 85], ["Cruzeiro", "#2D5BA8", "A", 91], ["Atlético-MG", "#222", "A", 86], ["Internacional", "#C4462B", "A", 89], ["Grêmio", "#4A7FB0", "A", 84], ["Bahia", "#3F6FB0", "A", 76], ["Coritiba", "#2F7F5A", "A", 74], ["Guarani", "#4F8A3A", "A", 75], ["Portuguesa", "#A04040", "A", 72], ["Ponte Preta", "#444", "A", 70], ["Sport", "#B03030", "A", 71], ["América-MG", "#3A7A3A", "A", 68], ["Goiás", "#2E8B57", "A", 66]];
 // SÉRIE B: 20 clubes (mesmo formato). Todos no grupo "A" (pontos corridos). Mantenha SEMPRE 20.
 const NAB = [["Bangu", "#8C6B2F", "A", 66], ["America", "#B04A4A", "A", 64], ["Olaria", "#6B7F3A", "A", 62], ["Madureira", "#3F7F9A", "A", 60], ["Bonsucesso", "#4A6B6B", "A", 58], ["São Cristóvão", "#9A6B3A", "A", 56], ["Náutico", "#B03A3A", "A", 68], ["Santa Cruz", "#7A2E5A", "A", 66], ["Vitória", "#A02A2A", "A", 70], ["Ceará", "#333", "A", 64], ["Remo", "#2A4A8A", "A", 60], ["Paysandu", "#3A6BA8", "A", 62], ["Avaí", "#3A7FB0", "A", 63], ["Figueirense", "#444", "A", 61], ["Londrina", "#5A8A3A", "A", 58], ["Criciúma", "#C9A227", "A", 60], ["Atlético-PR", "#A32A1F", "A", 69], ["Vila Nova", "#B04A2A", "A", 57], ["CSA", "#2A5A9A", "A", 56], ["ABC", "#222", "A", 58]];
 // CLUBES INTERNACIONAIS (só participam da Libertadores; não dá para assumir como técnico): [nome, cor, "I", força, país]
@@ -63,7 +63,7 @@ const REAL = {
     1950: [["Zizinho", "M", 86], ["Jair da Rosa Pinto", "M", 84], ["Danilo", "M", 82], ["Barbosa", "G", 84], ["Nilton Santos", "D", 90], ["Castilho", "G", 82], ["Zagallo", "A", 97]],
     1960: [["Zagallo", "A", 95], ["Nilton Santos", "D", 90], ["Amarildo", "A", 85], ["Quarentinha", "A", 84], ["Manga", "G", 88], ["Didi", "M", 88], ["Garrincha", "A", 90], ["Gérson", "M", 88]],
     1970: [["Paulo César Caju", "M", 88], ["Carlos Alberto Torres", "D", 89], ["Marinho Chagas", "D", 82], ["Gérson", "M", 86], ["Doval", "A", 89], ["Edinho", "D", 86], ["Dirceu", "M", 84], ["Jairzinho", "A", 91]],
-    1980: [["Júnior", "D", 91], ["Leandro", "D", 90], ["Adílio", "M", 92], ["Nunes", "A", 96], ["Andrade", "M", 89], ["Tita", "A", 82], ["Assis", "A", 88],["Sócrates", "A", 90] ["Washington", "A", 82], ["Branco", "D", 94], ["Ricardo Gomes", "D", 82], ["Geovani", "M", 84], ["Mauricio", "A", 80]],
+    1980: [["Júnior", "D", 91], ["Leandro", "D", 90], ["Adílio", "M", 92], ["Nunes", "A", 96], ["Andrade", "M", 89], ["Tita", "A", 82], ["Assis", "A", 88], ["Washington", "A", 82], ["Branco", "D", 94], ["Ricardo Gomes", "D", 82], ["Sócrates", "A", 90], ["Geovani", "M", 84], ["Mauricio", "A", 80]],
     1990: [["Zinho", "M", 85], ["Müller", "A", 87], ["Taffarel", "G", 90], ["Mauro Silva", "M", 85], ["Leonardo", "D", 89], ["Aldair", "D", 88], ["Branco", "D", 86], ["Mazinho", "M", 84], ["Dunga", "M", 86], ["Romário", "A", 96], ["Bebeto", "A", 93], ["Careca", "A", 88], ["Júnior Baiano", "D", 84], ["Paulo Sérgio", "A", 85]]
 };
 // JOVENS PROMESSAS REAIS: [ano em que surge, nome, posição, clube, força inicial, idade, força máxima]
@@ -192,7 +192,7 @@ const SC = [
     ["ESCALAÇÃO VENDIDA? DENÚNCIA ABALA O CLUBE", "Um ex-diretor diz que o técnico escala quem paga mais. Tudo sem provas."],
     ["TÉCNICO BRIGA COM TORCEDOR NA SAÍDA DO ESTÁDIO", "Vídeo tremido mostra o professor aos gritos. A diretoria está furiosa."]
 ];
-const SCD = 40;                                                                 // quanto o escândalo derruba a diretoria (de 0 a 100)
+const SCD = 50;                                                                 // quanto o escândalo derruba a diretoria (de 0 a 100)
 // ===== CONQUISTAS (ficam salvas no navegador, valem para todas as carreiras) =====
 const ACH = [
     ["t1", "🏆 Primeira taça", "Seja campeão pela primeira vez."], ["t3", "🏆 Tricampeão", "Conquiste 3 títulos em uma carreira."], ["t5", "👑 Papa-títulos", "Conquiste 5 títulos em uma carreira."],
@@ -245,7 +245,7 @@ const PRE = ["{a} recebe e parte pra cima da zaga...", "Bola rolando no ataque d
 /* ===== 9. COLETIVA DE IMPRENSA, 10. COPA DO MUNDO ============================ */
 // ============ COLETIVA DE IMPRENSA ============
 // Repórteres que aparecem na sala de imprensa (um é sorteado a cada coletiva).
-const REP = ["Taylor A mais mais, do Jornal Esporte Carioca", "Dona Nice, da Rádio GS Bebel", "Morgana, do Diário da Bola", "Tino, da TV Pioneira", "Alex, do Jornal que Alex?"];
+const REP = ["Taylor A mais mais, do Jornal Esporte Carioca", "Dona Nice, da Rádio GS Bebel", "Seu Roberval, do Diário da Bola", "Tino, da TV Pioneira", "Alex, do Jornal que Alex?"];
 // RESPOSTAS: id -> [texto do botão, [efeito na torcida, diretoria, vestiário], manchete].
 // Nos textos: {o} = adversário | {t} = seu clube | {p} = jogador citado. Cada pergunta (PQ) escolhe as respostas que combinam com ela.
 const RP = {
@@ -381,12 +381,16 @@ const PRL = {
 // GUIA da primeira carreira: [título, texto]. Aparece no topo da tela inicial, um passo por vez ("Entendi" avança, "Pular guia" encerra).
 const TUT = [
     ["Bem-vindo, professor!", "O seu emprego depende de 3 barras: Torcida, Diretoria e Vestiário. Se a Diretoria chegar a zero, você é demitido. Logo abaixo das barras está a meta que a diretoria exige nesta temporada."],
+    ["O menu", "Use os botões do menu (embaixo no celular, à esquerda em telas grandes): Início, Caixa, Elenco, Jogos, Clube, Jornal e Mais. Uma bolinha vermelha avisa quando há novidade, como um imprevisto ou a janela de transferências aberta."],
+    ["A caixa de entrada", "A Caixa reúne os recados da diretoria, do auxiliar técnico, do departamento médico e do mercado, além dos resultados e das premiações das competições. O número vermelho no menu mostra quantas mensagens você ainda não leu. Toque numa mensagem para ler e usar o botão de ação."],
+    ["Treinamento", "Em Clube > Treinamento (ou pelo botão Mudar na tela Início) você escolhe o foco e a intensidade da semana. Em Elenco, abra a ficha de um jogador e escolha o atributo que ele vai treinar. Treino pesado evolui mais, mas cansa e machuca; recuperação descansa o time. O preparador manda relatórios para a Caixa."],
+    ["Moral e contratos", "Em Elenco, abra a ficha de um jogador para ver o moral e os motivos dele, conversar (elogiar, cobrar, incentivar ou prometer chances) e negociar o contrato. Jogadores reclamam de falta de chance, pedem para sair ou querem renovar: os recados chegam na Caixa. Em Clube > Contratos você vê todos os vínculos e as multas rescisórias."],
     ["Próximo jogo e tática", "No cartão do próximo jogo você escolhe a tática (Ataque, Equilíbrio ou Retranca) e abre a prancheta. Para jogar a rodada sem assistir, use Simular 5 rodadas ou Simular até o fim."],
     ["A prancheta", "Toque num titular e depois num reserva para trocar. Cuide da energia (barra embaixo de cada jogador), de lesões e da moral (😀😐😠). O botão Melhor time escolhe os 11 mais fortes e descansados. Em Instruções táticas você ajusta pressão, estilo de jogo e marcação: cada estilo ganha de um e perde de outro."],
     ["Durante o jogo", "O jogo acontece em tempo real, com a rádio narrando. O botão Trocas abre o banco a qualquer momento (máximo de 3 trocas), e o auxiliar técnico dá dicas quando alguém se machuca ou se cansa."],
     ["O auxiliar técnico", "O cartão recolhido do auxiliar mostra a preleção do próximo jogo (como o adversário joga e que tática usar), o balanço financeiro e onde vale investir. Abra sempre que tiver dúvida."],
-    ["Mercado e contratos", "O mercado só abre nas janelas de transferências (o aviso aparece no Jornal). Contratos acabam no fim da temporada: quem não for renovado sai de graça. Reserve caixa para as luvas."],
-    ["Clube e instalações", "Em Clube você melhora estádio, base, centro de treinamento e departamento médico. Cada obra custa caro e gera manutenção, mas faz o clube crescer ano a ano."],
+    ["Mercado e contratos", "O mercado só abre nas janelas de transferências (o aviso aparece no Jornal). Contratos acabam no fim da temporada: quem não for renovado sai de graça. Em Clube > Mercado você busca jogadores, negocia o valor com o clube e o salário com o jogador, pede empréstimos e usa os olheiros para conhecer quem joga em outra divisão. Só dá para negociar com a janela aberta."],
+    ["Clube e instalações", "Em Clube você vê o caixa, abre o mercado e melhora estádio, base, centro de treinamento e departamento médico. Cada obra custa caro e gera manutenção, mas faz o clube crescer ano a ano."],
     ["Imprevistos e imprensa", "Depois dos jogos há coletivas de imprensa, e durante a temporada acontecem imprevistos. Cada resposta mexe nas barras e vira manchete no Jornal da Semana: pense antes de falar! Tudo o que sai nos jornais (campeonatos, copas e prêmios) fica no Arquivo do jornal, com a animação dos seus títulos."],
     ["Pronto para começar", "Em Mais opções você encontra som, backup do save, troféus e dificuldade. Boa sorte, professor! (Você pode rever este guia em Mais opções.)"]
 ];
@@ -422,17 +426,17 @@ const TM = [
 // ============ TÉCNICOS (rivais com nome e perfil) ============
 // Cada clube da IA tem um técnico com nome, apelido e PERFIL. O perfil define como o time joga (instruções táticas), o tom das provocações
 // e quanta paciência a diretoria tem com ele. Técnicos podem ser demitidos e contratados por outros clubes durante a carreira.
-const TFN = ["Joaquim", "Aymoré", "Heitor", "Altair", "Valdemar", "Barão", "Miguel", "Magal", "Roudinaldo", "Jair", "Moacir", "Nélson", "Otávio", "Sérgio", "Zózimo", "Frozen", "Aristides", "Gato a jato", "Geraldo", "Dorival", "Euclides", "Floriano", "Geraldo", "Hélio"];
-const TSN = ["Ramos", "Siqueira", "Bittencourt", "Carvalho", "Peçanha", "Bastos", "Matoso", "Salgado", "Vieira", "Louzada", "Esteves", "Frota", "Gouveia", "Nogueira", "Pacheco", "Albuquerque", "Barreto", "Camargo", "Drummond", "Falcão", "Guedes", "Lacerda", "Menezes", "Lourenço"];
+const TFN = ["Osvaldo", "Aymoré", "Roudinaldo", "Rouzilene", "Valdemar", "Miguel", "Barão", "Jairo", "Ilma", "Jairo", "Joaquim", "Nélson", "Gato a Jato", "Frozen", "Zózimo", "Telmo", "Morgana", "Marcelo", "Fabiana", "Dorival", "Euclides", "Floriano", "Geraldo", "Hélio"];
+const TSN = ["Ramos", "Siqueira", "Moura", "Carvalho", "Monteito", "Bastos", "Malheiros", "Cunha", "dos Santos", "Louzada", "Esteves", "Frota", "Gouveia", "Nogueira", "Pacheco", "Albuquerque", "Barreto", "Camargo", "Drummond", "Falcão", "Guedes", "Lacerda", "Menezes", "Teixeira"];
 const TAP = ["Gaita", "Pardal", "Professor", "Raposa", "Tigre", "Sargento", "Mágico", "Fumaça", "Gavião", "Coronel", "Dr.", "Seu", "Zorro", "Bigode"];
 // PERFIS: ti = instruções táticas padrão [pressão, estilo, marcação] (índices de TAC) | pac = paciência da diretoria (maior = demora mais para ser demitido)
 const PERF = {
-    provocador: { n: "Provocador", d: "adora uma polêmica na imprensa e joga com muita pressão", ti: [2, 3, 1], pac: 45 },
-    cavalheiro: { n: "Cavalheiro", d: "elogia os rivais e prefere o toque de bola", ti: [1, 0, 0], pac: 60 },
-    estrategista: { n: "Estrategista", d: "estuda o adversário e joga no contra-ataque", ti: [1, 2, 0], pac: 70 },
-    retranqueiro: { n: "Retranqueiro", d: "fecha a casa e espera o erro do rival", ti: [0, 2, 0], pac: 55 },
-    romantico: { n: "Romântico", d: "ataque total, pelas pontas e pouca defesa", ti: [2, 4, 0], pac: 50 },
-    linha_dura: { n: "Linha-dura", d: "exige disciplina e marca individualmente", ti: [2, 3, 1], pac: 65 }
+    provocador: { n: "Provocador", d: "adora uma polêmica na imprensa e joga com muita pressão", ti: [2, 3, 1], pac: 45, tr: ["fis", 1] },
+    cavalheiro: { n: "Cavalheiro", d: "elogia os rivais e prefere o toque de bola", ti: [1, 0, 0], pac: 60, tr: ["tec", 1] },
+    estrategista: { n: "Estrategista", d: "estuda o adversário e joga no contra-ataque", ti: [1, 2, 0], pac: 70, tr: ["men", 1] },
+    retranqueiro: { n: "Retranqueiro", d: "fecha a casa e espera o erro do rival", ti: [0, 2, 0], pac: 55, tr: ["fis", 0] },
+    romantico: { n: "Romântico", d: "ataque total, pelas pontas e pouca defesa", ti: [2, 4, 0], pac: 50, tr: ["tec", 2] },
+    linha_dura: { n: "Linha-dura", d: "exige disciplina e marca individualmente", ti: [2, 3, 1], pac: 65, tr: ["eq", 2] }
 };
 
 // ============ CONVOCAÇÃO DA COPA: NÚCLEO REAL DE CADA ÉPOCA ============
@@ -469,12 +473,97 @@ const PREM = {
 const INTR = 37;
 // CAMPEÕES EUROPEUS de 1960 a 1999 (índice = ano - 1960): [clube, cor, força]. O campeão da Libertadores enfrenta o campeão europeu do mesmo ano.
 const EUC = [
-    ["Real Madrid", "#EEEEEE", 91], ["Benfica", "#D32F2F", 90], ["Benfica", "#D32F2F", 92], ["Milan", "#C8102E", 91], ["Inter de Milão", "#1B3F8B", 93],
+    ["Real Madrid", "#EEEEEE", 95], ["Benfica", "#D32F2F", 90], ["Benfica", "#D32F2F", 92], ["Milan", "#C8102E", 91], ["Inter de Milão", "#1B3F8B", 93],
     ["Inter de Milão", "#1B3F8B", 94], ["Real Madrid", "#EEEEEE", 92], ["Celtic", "#1B8A3C", 89], ["Manchester United", "#DA291C", 91], ["Milan", "#C8102E", 93],
     ["Feyenoord", "#D62828", 88], ["Ajax", "#D2122E", 92], ["Ajax", "#D2122E", 94], ["Ajax", "#D2122E", 94], ["Bayern de Munique", "#DC052D", 94],
-    ["Bayern de Munique", "#DC052D", 92], ["Bayern de Munique", "#DC052D", 93], ["Liverpool", "#C8102E", 94], ["Liverpool", "#C8102E", 94], ["Nottingham Forest", "#DD0000", 90],
+    ["Bayern de Munique", "#DC052D", 94], ["Bayern de Munique", "#DC052D", 93], ["Liverpool", "#C8102E", 94], ["Liverpool", "#C8102E", 94], ["Nottingham Forest", "#DD0000", 90],
     ["Nottingham Forest", "#DD0000", 90], ["Liverpool", "#C8102E", 94], ["Aston Villa", "#7B003C", 89], ["Hamburgo", "#1F4E9C", 91], ["Liverpool", "#C8102E", 93],
     ["Juventus", "#222222", 94], ["Steaua Bucareste", "#1A3C8C", 88], ["Porto", "#1E56A0", 90], ["PSV", "#E10600", 90], ["Milan", "#C8102E", 95],
     ["Milan", "#C8102E", 95], ["Estrela Vermelha", "#C8102E", 90], ["Barcelona", "#A50044", 94], ["Olympique de Marselha", "#1CA9E1", 91], ["Milan", "#C8102E", 95],
     ["Ajax", "#D2122E", 93], ["Juventus", "#222222", 94], ["Borussia Dortmund", "#FDE100", 92], ["Real Madrid", "#EEEEEE", 95], ["Manchester United", "#DA291C", 95]
 ];
+
+// ============ VERSÃO ============
+// Aparece na tela inicial, em Mais opções e no relatório de erro: os testadores informam a versão ao relatar um problema. Mude a cada publicação.
+const VERSAO = "2026.12.20";
+
+// ============ ATRIBUTOS DOS JOGADORES ============
+// Cada jogador tem atributos de 15 a 99, calculados a partir da nota geral (p.r), da posição, da idade e do nome (o mesmo jogador sempre tem a mesma "cara").
+// Os atributos não são gravados no save: são derivados (veja at() em app.js). Para dar um estilo a um craque real, use PRF.
+const ATK = { out: ["pas", "fin", "dri", "des", "vel", "res", "for", "vis", "fri"], gk: ["ref", "pgk", "aer", "rep", "fri", "res"] };
+const ATN = { pas: "Passe", fin: "Finalização", dri: "Drible", des: "Desarme", vel: "Velocidade", res: "Resistência", for: "Força", vis: "Visão de jogo", fri: "Frieza", ref: "Reflexos", pgk: "Posicionamento", aer: "Jogo aéreo", rep: "Reposição" };
+const ATG = { out: [["Técnicos", ["pas", "fin", "dri", "des"]], ["Físicos", ["vel", "res", "for"]], ["Mentais", ["vis", "fri"]]], gk: [["Técnicos", ["ref", "pgk", "aer", "rep"]], ["Físicos", ["res"]], ["Mentais", ["fri"]]] };
+// ARQUÉTIPO por posição: off = quanto cada atributo costuma ficar acima ou abaixo da nota geral | w = peso do atributo na nota geral (soma 1) | sp = variação individual
+const ARQ = {
+    D: { off: { pas: -2, fin: -18, dri: -10, des: 10, vel: -1, res: 2, for: 8, vis: 0, fri: 2 }, w: { pas: .08, fin: .02, dri: .05, des: .25, vel: .12, res: .13, for: .15, vis: .1, fri: .1 }, sp: 6 },
+    M: { off: { pas: 9, fin: -6, dri: 2, des: 0, vel: -3, res: 6, for: -6, vis: 8, fri: 2 }, w: { pas: .2, fin: .06, dri: .1, des: .1, vel: .08, res: .14, for: .04, vis: .18, fri: .1 }, sp: 6 },
+    A: { off: { pas: -2, fin: 12, dri: 9, des: -20, vel: 6, res: -4, for: -2, vis: 0, fri: 3 }, w: { pas: .06, fin: .25, dri: .15, des: .02, vel: .14, res: .08, for: .08, vis: .08, fri: .14 }, sp: 6 },
+    G: { off: { ref: 4, pgk: 3, aer: 1, rep: -6, fri: 2, res: -10 }, w: { ref: .3, pgk: .25, aer: .15, rep: .1, fri: .12, res: .08 }, sp: 6 }
+};
+// PERFIL (nome do estilo de jogo): o atributo em que o jogador mais se destaca para a posição dele
+const PERFN = {
+    A: { fin: "Matador", dri: "Driblador", vel: "Velocista", pas: "Armador", for: "Pivô", vis: "Meia-atacante", fri: "Frio na área", res: "Incansável", des: "Atacante marcador" },
+    M: { pas: "Armador", vis: "Cérebro do meio", dri: "Meia driblador", fin: "Meia goleador", des: "Volante marcador", res: "Motorzinho", for: "Meia de força", vel: "Meia veloz", fri: "Meia frio" },
+    D: { des: "Marcador", for: "Xerife", vel: "Lateral veloz", pas: "Zagueiro construtor", dri: "Lateral driblador", vis: "Zagueiro cerebral", res: "Incansável", fin: "Zagueiro artilheiro", fri: "Líder da defesa" },
+    G: { ref: "Paredão", pgk: "Goleiro seguro", aer: "Dono da área", rep: "Goleiro-líbero", fri: "Frio nos pênaltis", res: "Goleiro de fôlego" }
+};
+// PRF: estilo de craques reais (somado aos atributos; a nota geral não muda, só o jeito de jogar)
+const PRF = {
+    "Garrincha": { dri: 16, vel: 8, des: -8 }, "Pelé": { fin: 6, dri: 5, vis: 6, fri: 6 }, "Didi": { pas: 10, vis: 10, fri: 6, vel: -6, dri: 3 }, "Ademir": { fin: 10, vel: 4 }, "Zózimo": { des: 8, for: 4 },
+    "Julinho": { dri: 12, vel: 10 }, "Canhoteiro": { dri: 14, vel: 6 }, "Larry": { fin: 6 }, "Gérson": { pas: 14, vis: 14, fin: 4, vel: -8, res: -3 }, "Castilho": { ref: 6 },
+    "Jairzinho": { vel: 12, fin: 8, res: 4 }, "Bellini": { des: 6, for: 8, fri: 4 }, "Edu": { dri: 10, vel: 8 }, "Ademir da Guia": { pas: 10, vis: 12, vel: -6, fri: 4 },
+    "Rivelino": { pas: 8, fin: 10, dri: 6, res: -4 }, "Tostão": { vis: 10, pas: 6, fin: 4, vel: -4, fri: 4 }, "Alcindo": { fin: 10 }, "Marito": { fin: 6 }, "Enéas": { fin: 5 },
+    "Spencer": { fin: 8, vel: 6 }, "Zico": { pas: 8, fin: 8, vis: 10, dri: 6, fri: 10, vel: -2 }, "Roberto Dinamite": { fin: 12, for: 6, fri: 6, dri: -4 }, "Leivinha": { fin: 6 },
+    "Pedro Rocha": { pas: 6, dri: 4 }, "Dirceu Lopes": { pas: 8, dri: 8, vis: 6 }, "Dadá Maravilha": { fin: 10, for: 10, dri: -8, vel: -6 }, "Falcão": { pas: 8, vis: 10, des: 4, res: 4, fin: -2 },
+    "Tarciso": { vel: 14, dri: 10 }, "Careca": { fin: 10, vel: 4 }, "Bochini": { pas: 12, vis: 14, vel: -8, dri: 4 }, "Romerito": { dri: 8, vis: 4 }, "Marinho": { dri: 8, vel: 8 },
+    "Serginho Chulapa": { fin: 8, for: 10, vel: -8, dri: -6, fri: -4 }, "Sócrates": { pas: 10, vis: 12, fin: 4, vel: -8, res: -6, for: 2 }, "Reinaldo": { fin: 10, vel: 6 }, "Bobô": { fin: 6, dri: 4 },
+    "Zenon": { pas: 8, vis: 6 }, "Dicá": { fin: 4, dri: 6 }, "Maradona": { dri: 16, vis: 8, pas: 6, fin: 4, fri: 4, for: -6 }, "Sávio": { dri: 8, vel: 10 }, "Renato Gaúcho": { vel: 8, dri: 6, fin: 4 },
+    "Túlio Maravilha": { fin: 14, fri: 6, for: 2 }, "Edmundo": { dri: 8, fin: 8, fri: -10 }, "Giovanni": { fin: 6, pas: 4, dri: 4 }, "Marcelinho Carioca": { pas: 8, fin: 8, vis: 4, fri: 6 },
+    "Evair": { fin: 12, fri: 10 }, "Raí": { pas: 8, vis: 8, fin: 4, fri: 4 }, "Paulo Nunes": { fin: 6, vel: 4 }, "Zé Roberto": { vel: 6, res: 8, pas: 4 }, "Amoroso": { fin: 10 }, "Francescoli": { pas: 6, vis: 8, fin: 4, vel: -4 },
+    "Zito": { des: 8, res: 6, for: 4 }, "Pepe": { fin: 10, vel: 4 }, "Clodoaldo": { des: 10, res: 8, vis: 2 },
+    "Nilton Santos": { vel: 4, pas: 6, vis: 4 }, "Djalma Santos": { des: 4, vel: 4 }, "Carlos Alberto Torres": { vis: 4, fri: 6, des: 2 }, "Cafu": { vel: 10, res: 10 }, "Roberto Carlos": { vel: 8, fin: 6, res: 4 },
+    "Taffarel": { ref: 6, fri: 6 }, "Gilmar": { pgk: 6, fri: 4 }, "Leão": { aer: 4, ref: 4 }, "Zagallo": { res: 10, vel: 2, des: 2 }, "Vavá": { fin: 10 }, "Amarildo": { dri: 8 },
+    "Romário": { fin: 14, vel: 4, fri: 8, res: -10 }, "Bebeto": { fin: 10, vel: 4 }, "Ronaldo": { vel: 12, dri: 12, fin: 10 }, "Rivaldo": { fin: 8, pas: 6, dri: 8 }, "Dunga": { des: 10, res: 10, fri: 8 },
+    "Mauro Silva": { des: 10, res: 4 }, "Jorginho": { vel: 6, res: 4 }, "Leandro": { pas: 6, des: 4 }, "Júnior": { pas: 8, vis: 6, dri: 4 }, "Cerezo": { des: 6, pas: 6, res: 6 }, "Nelinho": { fin: 8 }, "Dirceu": { res: 6 }
+};
+
+// ============ CAIXA DE ENTRADA ============
+// Tipos de mensagem: [ícone, remetente]. As mensagens são criadas por msg() e cxScan() no app.js.
+const CXT = { dir: ["🏛️", "Diretoria"], aux: ["🧑‍🏫", "Auxiliar técnico"], med: ["🩺", "Departamento médico"], mer: ["💼", "Mercado"], cmp: ["🏆", "Competições"], trn: ["🏋️", "Treinamento"], jog: ["👤", "Jogador"], fin: ["💰", "Finanças"], tor: ["📣", "Torcida"] };
+
+// ============ TREINAMENTO SEMANAL ============
+// TFO: foco da semana [nome, descrição, atributos treinados (null = todos)] | TPAR: en = energia extra por semana, ri = multiplicador do risco de lesão
+const TFO = {
+    eq: ["Equilíbrio", "Todos os atributos evoluem por igual.", null],
+    fis: ["Físico", "Velocidade, resistência e força. Cansa mais e machuca um pouco mais.", ["vel", "res", "for"]],
+    tec: ["Técnico", "Passe, finalização, drible e desarme (goleiros: reflexos, posicionamento, jogo aéreo e reposição).", ["pas", "fin", "dri", "des", "ref", "pgk", "aer", "rep"]],
+    men: ["Mental e tático", "Visão de jogo e frieza. Poupa o físico.", ["vis", "fri"]],
+    rec: ["Recuperação", "Ninguém evolui: o elenco descansa, recupera energia e quase não se machuca.", []]
+};
+const TPAR = { eq: { en: 0, ri: 1 }, fis: { en: -3, ri: 1.4 }, tec: { en: 0, ri: .9 }, men: { en: 2, ri: .6 }, rec: { en: 10, ri: .2 } };
+// TINT: intensidade [nome, descrição, { b: velocidade de evolução, en: energia por semana, ri: risco de lesão }]
+const TINT = [["Leve", "Pouca evolução, o time chega descansado.", { b: .4, en: 3, ri: .4 }], ["Normal", "O padrão da maioria dos clubes.", { b: 1, en: 0, ri: 1 }], ["Pesada", "Evolui bem mais, mas cansa e machuca.", { b: 1.8, en: -7, ri: 2.4 }]];
+
+// ============ TRANSFERÊNCIAS ============
+// OLHEIROS: nível da rede [nome, descrição, custo por rodada (antes da inflação), rodadas entre relatórios]
+const SCT = [["Sem olheiros", "Você só conhece bem os jogadores da sua divisão.", 0, 0], ["Básico", "Um relatório a cada 6 rodadas.", 2000, 6], ["Bom", "Um relatório a cada 4 rodadas.", 5000, 4], ["Excelente", "Um relatório a cada 2 rodadas.", 11000, 2]];
+// Filtros da busca de jogadores: [valor, rótulo]
+const MFQ = [["*", "Todas"], ["G", "Goleiros"], ["D", "Defesa"], ["M", "Meio"], ["A", "Ataque"]];
+const MFI = [["*", "Todas"], ["23", "Até 23"], ["29", "24 a 29"], ["30", "30+"]];
+const MFP = [["*", "Qualquer preço"], ["caixa", "Cabe no caixa"]];
+const MFO = [["*", "Todos"], ["div", "Minha divisão"], ["out", "Outra divisão"], ["liv", "Livres"]];
+const MFS = [["r", "Nota"], ["p", "Preço"], ["i", "Idade"]];
+const SCTP = [["*", "Qualquer"], ["jovem", "Jovens talentos"], ["pronto", "Jogadores prontos"], ["livre", "Contrato acabando"], ["barato", "Baratos"]];
+
+// ============ GESTÃO DO ELENCO: conversas, moral e contratos ============
+// CVT: conversa individual [nome, descrição]
+const CVT = {
+    elo: ["Elogiar", "Reconhece o trabalho do jogador."],
+    cob: ["Cobrar", "Exige mais empenho. Funciona com líderes e titulares em fase boa."],
+    inc: ["Incentivar", "Dá confiança a quem está para baixo."],
+    pro: ["Prometer chances", "Garante quatro jogos como titular nas próximas seis rodadas. Se você não cumprir, o estrago é grande."]
+};
+// RGP: reunião com o grupo [nome, descrição]
+const RGP = { elo: ["Elogiar o grupo", "Bom depois de vitórias."], cob: ["Cobrar o grupo", "Funciona depois de derrotas."], uni: ["Pedir união", "Melhora o vestiário e anima os reservas."] };
+// CLT: multa rescisória [nome, múltiplo do valor do jogador, ajuste do salário que ele pede, chance por rodada (com a janela aberta) de um clube pagar a multa]
+const CLT = [["Baixa", 1.2, -.04, .04], ["Média", 2, 0, .02], ["Alta", 3, .04, .008], ["Altíssima", 5, .08, .002]];
